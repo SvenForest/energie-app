@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mijn Energie in Gesprekken</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      color-scheme: light;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f6fb;
+      color: #1f2933;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 1rem 1.1rem 2.5rem;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin: 0.5rem 0 0.2rem;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #4b6478;
+      margin-bottom: 1rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.3rem;
+      margin-bottom: 0.8rem;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      padding: 0.5rem;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      background: #dbe5f5;
+      color: #1f2933;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    section {
+      background: #ffffff;
+      border-radius: 0.9rem;
+      padding: 0.9rem 0.9rem 1rem;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+      display: none;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 1rem;
+      margin: 0 0 0.4rem;
+    }
+
+    p {
+      margin: 0 0 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #64758b;
+      margin-bottom: 0.6rem;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .chip.selectable {
+      cursor: pointer;
+    }
+
+    .chip.selected {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+      font-weight: 500;
+    }
+
+    label {
+      font-size: 0.85rem;
+      display: block;
+      margin: 0.4rem 0 0.2rem;
+    }
+
+    select, .log-btn {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      border-radius: 0.5rem;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .log-btn {
+      margin-top: 0.6rem;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      font-weight: 500;
+    }
+
+    .log-btn:active {
+      background: #15803d;
+    }
+
+    .mini-reset {
+      margin-top: 0.3rem;
+      padding-left: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .pill-title {
+      font-weight: 600;
+      margin-top: 0.3rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .log-box {
+      margin-top: 0.6rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.8rem;
+      color: #475569;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .log-entry {
+      margin-top: 0.3rem;
+      padding: 0.3rem 0.4rem;
+      border-radius: 0.5rem;
+      background: #f8fafc;
+    }
+
+    .small {
+      font-size: 0.8rem;
+      color: #64758b;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Mijn Energie in Gesprekken</h1>
+    <p class="subtitle">Snelle gids in 3 stappen: signaal → actie → energie.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab1">1. Signaal</button>
+      <button class="tab-btn" data-tab="tab2">2. Actie</button>
+      <button class="tab-btn" data-tab="tab3">3. Energie</button>
+      <button class="tab-btn" data-tab="tab4">Zinnen</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <section id="tab1" class="active">
+      <h2>1. Merk een signaal</h2>
+      <p class="hint">Kies wat je merkt in het gesprek. Meerdere mag.</p>
+
+      <div class="chip-grid" id="signals">
+        <div class="chip selectable">Hoofd vol</div>
+        <div class="chip selectable">Aandacht weg</div>
+        <div class="chip selectable">Onrust in lijf</div>
+        <div class="chip selectable">Verveeld</div>
+        <div class="chip selectable">Ongemak / irritatie</div>
+        <div class="chip selectable">Te veel woorden / drukte</div>
+        <div class="chip selectable">Ik wil eigenlijk weg</div>
+      </div>
+
+      <label for="typeGesprek">Type gesprek</label>
+      <select id="typeGesprek">
+        <option value="">– kies –</option>
+        <option>Smalltalk / koffie</option>
+        <option>Werkoverleg</option>
+        <option>Groepsgesprek</option>
+        <option>Eén-op-één werk</option>
+        <option>Eén-op-één privé</option>
+        <option>Taakoverdracht</option>
+        <option>Anders</option>
+      </select>
+
+      <p class="small">Zodra je een signaal ziet, ga verder naar stap 2.</p>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab2">
+      <h2>2. Kies één kleine actie</h2>
+      <p class="hint">Eén actie is genoeg.</p>
+
+      <div class="chip-grid" id="actions">
+        <div class="chip selectable">Ik blijf nog even luisteren</div>
+        <div class="chip selectable">Ik rond het gesprek af</div>
+        <div class="chip selectable">Mini reset</div>
+        <div class="chip selectable">2–5 min frisse lucht</div>
+        <div class="chip selectable">Terug naar mijn taak</div>
+      </div>
+
+      <div class="pill-title">Mini reset (20–60 sec)</div>
+      <ul class="mini-reset">
+        <li>Tong los van gehemelte</li>
+        <li>Kaken los, onderkaak iets laten hangen</li>
+        <li>2 langzame uitademingen</li>
+        <li>Schouders een beetje laten zakken</li>
+        <li>Handen 5 sec wrijven, voeten stevig neerzetten</li>
+      </ul>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab3">
+      <h2>3. Energie na afloop</h2>
+      <p class="hint">Kijk kort hoe het gesprek voelde.</p>
+
+      <div class="chip-grid" id="energy">
+        <div class="chip selectable" data-val="+">Meer energie (+)</div>
+        <div class="chip selectable" data-val="=">Neutraal (=)</div>
+        <div class="chip selectable" data-val="-">Minder energie (–)</div>
+      </div>
+
+      <button class="log-btn" id="saveMoment">Bewaar dit moment</button>
+
+      <div class="log-box" id="logBox">
+        <div class="pill-title">Laatste momenten (max 50)</div>
+        <div class="small">Alleen op dit apparaat opgeslagen.</div>
+        <div id="logList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="tab4">
+      <h2>Handige zinnen</h2>
+      <p class="hint">Kort, neutraal, geen uitleg nodig.</p>
+
+      <div class="pill-title">Exit zinnen</div>
+      <ul class="mini-reset">
+        <li>“Hey, ik ga weer focussen.”</li>
+        <li>“Oké, ik ga verder.”</li>
+        <li>“Ik moet door.”</li>
+        <li>Knikken en terug naar je werk draaien.</li>
+      </ul>
+
+      <div class="pill-title">Grenzen zonder uitleg</div>
+      <ul class="mini-reset">
+        <li>“Ik heb even stilte nodig om te focussen.”</li>
+        <li>“Ik laad even op, tot zo.”</li>
+        <li>“Ik kan nu niet praten.”</li>
+      </ul>
+
+      <div class="pill-title">Als iemand blijft praten</div>
+      <ul class="mini-reset">
+        <li>“Sorry, nu lukt praten niet.”</li>
+        <li>“Ik red het niet als ik blijf praten.”</li>
+        <li>“Pauze voor mij, ik laad even op.”</li>
+      </ul>
+
+      <div class="pill-title">Preventief</div>
+      <ul class="mini-reset">
+        <li>Koptelefoon alvast op.</li>
+        <li>Tekst op scherm: “Ik ben in focusmodus.”</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // Tabs
+    const tabs = document.querySelectorAll(".tab-btn");
+    const sections = document.querySelectorAll("section");
+
+    tabs.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabs.forEach(b => b.classList.remove("active"));
+        sections.forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Chips
+    function setupChips(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.addEventListener("click", e => {
+        const chip = e.target.closest(".chip.selectable");
+        if (!chip) return;
+        // multi-select, behalve energie (single)
+        if (containerId === "energy") {
+          container.querySelectorAll(".chip.selectable").forEach(c => {
+            if (c !== chip) c.classList.remove("selected");
+          });
+          chip.classList.toggle("selected");
+        } else {
+          chip.classList.toggle("selected");
+        }
+      });
+    }
+
+    setupChips("signals");
+    setupChips("actions");
+    setupChips("energy");
+
+    // Helpers voor loggen
+    function getSelectedTexts(containerId) {
+      return Array.from(
+        document.querySelectorAll("#" + containerId + " .chip.selected")
+      ).map(c => c.textContent.trim());
+    }
+
+    function getSelectedEnergyVal() {
+      const chip = document.querySelector("#energy .chip.selected");
+      return chip ? (chip.dataset.val || chip.textContent.trim()) : "";
+    }
+
+    function loadLog() {
+      const stored = localStorage.getItem("energieMomenten");
+      if (!stored) return [];
+      try {
+        return JSON.parse(stored);
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLog(list) {
+      localStorage.setItem("energieMomenten", JSON.stringify(list));
+    }
+
+    function renderLog() {
+      const list = loadLog();
+      const logList = document.getElementById("logList");
+      logList.innerHTML = "";
+      list.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "log-entry";
+        div.textContent =
+          item.time +
+          " – " +
+          item.type +
+          " | Signaal: " +
+          item.signals +
+          " | Actie: " +
+          item.action +
+          " | Energie: " +
+          item.energy;
+        logList.appendChild(div);
+      });
+    }
+
+    // Opslaan-klik
+    const saveBtn = document.getElementById("saveMoment");
+    saveBtn.addEventListener("click", () => {
+      const type = document.getElementById("typeGesprek").value || "Onbekend";
+      const signals = getSelectedTexts("signals").join(", ") || "Geen";
+      const action = getSelectedTexts("actions")[0] || "Geen";
+      const energy = getSelectedEnergyVal() || "?";
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      let list = loadLog();
+      list.unshift({
+        time: timeStr,
+        type,
+        signals,
+        action,
+        energy
+      });
+      // Limiet: maximaal 50 items
+      list = list.slice(0, 50);
+      saveLog(list);
+      renderLog();
+      alert("Moment opgeslagen.");
+    });
+
+    renderLog();
+  </script>
+</body>
+</html>
